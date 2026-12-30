@@ -6,10 +6,9 @@ import { Header } from "./Header";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const brandSite = pathname === "/elvis-and-sons" || pathname.startsWith("/elvis-and-sons/");
   const orbital = pathname === "/globe" || pathname.startsWith("/globe/");
 
-  if (brandSite || orbital) return children;
+  if (orbital) return children;
 
   return (
     <>
