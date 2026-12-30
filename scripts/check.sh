@@ -29,8 +29,10 @@ export DATABASE_URL="postgresql://postgres@127.0.0.1:$PORT/pfpa_test?schema=publ
 export NODE_ENV=test AUTH_SECRET=ci-dummy-secret-key-for-testing-only-32chars RESEND_API_KEY=
 
 step() { echo "== $*"; "$@"; }
-[ -d node_modules ] || step npm ci
-[ -d sites/elvis-and-sons/node_modules ] || step npm --prefix sites/elvis-and-sons ci
+# npm writes node_modules/.package-lock.json on install, so an older one means the lockfile changed since.
+[ node_modules/.package-lock.json -nt package-lock.json ] || step npm ci
+E=sites/elvis-and-sons
+[ $E/node_modules/.package-lock.json -nt $E/package-lock.json ] || step npm --prefix $E ci
 step npx prisma generate
 step npm run typecheck
 step npm --prefix sites/elvis-and-sons run typecheck
