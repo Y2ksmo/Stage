@@ -17,6 +17,8 @@
       "Bash(git push -f *)",
       "Bash(git push * main)",
       "Bash(git push *:main)",
+      "Bash(git push * claude/pfpa-platform-design-e1uz9o)",
+      "Bash(git push *:claude/pfpa-platform-design-e1uz9o)",
       "Bash(gh pr merge *)",
       "Bash(gh api *merge*)",
       "Bash(gh workflow run *)",
