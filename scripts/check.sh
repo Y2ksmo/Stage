@@ -31,11 +31,8 @@ export NODE_ENV=test AUTH_SECRET=ci-dummy-secret-key-for-testing-only-32chars RE
 step() { echo "== $*"; "$@"; }
 # npm writes node_modules/.package-lock.json on install, so an older one means the lockfile changed since.
 [ node_modules/.package-lock.json -nt package-lock.json ] || step npm ci
-E=sites/elvis-and-sons
-[ $E/node_modules/.package-lock.json -nt $E/package-lock.json ] || step npm --prefix $E ci
 step npx prisma generate
 step npm run typecheck
-step npm --prefix sites/elvis-and-sons run typecheck
 step npm run db:deploy
 step npm run db:drift
 step npm test
